@@ -29,14 +29,14 @@ Spring data gives you repository interfaces. If you write existsByEmail(String e
 
 
 
-Spring Security: 
+Spring Security:
 
 handles authentication(who are you?) and authorization(what are you allowed to do?). Provides password hashing through passwordEncoder(bcrypt), which is why registration needs it. As soon as you add it, every endpoint becomes locked and returns 401 by default. It decides who gets in. It checks that people are who they say they are (logging in), and whether they're allowed to do something. It also scrambles passwords before they're stored, so that even if someone saw the database, they couldn't read them. By default it blocks everyone, and you then tell it what to let through.
 
 
 
 PostgreSQL Driver:
-Java cannot talk to PostgreSQL alone, a driver is the translator between java code and the database. Your app and PostgreSQL speak different "languages". The driver is a small piece of code that lets Java talk to PostgreSQL. It does nothing on its own. Without it, your app has no way to reach the database. 
+Java cannot talk to PostgreSQL alone, a driver is the translator between java code and the database. Your app and PostgreSQL speak different "languages". The driver is a small piece of code that lets Java talk to PostgreSQL. It does nothing on its own. Without it, your app has no way to reach the database.
 
 
 
@@ -53,4 +53,16 @@ It checks that incoming data makes sense before your app uses it. For example: i
 The error said the url attribute wasn't specified, the Spring did not know where the database was.
 
 
+
+1.What is the difference between a request and a response?
+
+A request is made by the client , either to get a resource or for an action to be done , on the other hand , the server is the one responding to the request made by the client with a response.The server sends back a response with the requested resource. A response always has a status code that explains how the request went, either a 4xx if the problem is with the client or a 2xx if it was successfully created.
+
+2.What is the difference between GET and POST?
+
+GET requests a representation of the resource , it reads data from a server and does not change a thing, POST sends data to a server to create a new resource or resubmit information , data travels inside the request body.
+
+3.200 is just when a request was made and suceeded , 201 is when a new resource has now been made as a result. 
+
+4\. There's a conflict between the request you made and the current state of the resource , maybe you are registering an account but the account already exists , 4xx a client error , the user has to fix it , 5xx server error , the server has made an error , the developer has to fix it.
 
